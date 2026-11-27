@@ -29,7 +29,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         val app = application as SaveAnOwlApplication
-        val diamondsCountRepository = app.todosComponent.purchaseInterface()
+        val exchangeInterface = app.todosComponent.exchangeInterface()
+        val accumulateInterface = app.todosComponent.accumulateInterface()
         val todosDaggerVmFactory = app.todosComponent.daggerViewModelFactory()
 
         lifecycleScope.launch {
@@ -123,7 +124,8 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             AppNavigation(
-                diamondsCountRepository = diamondsCountRepository,
+                exchangeInterface = exchangeInterface,
+                accumulateInterface = accumulateInterface,
                 todosDaggerVmFactory = todosDaggerVmFactory,
                 startDestination = if (animalId != null) {
                     "animal?id=${Uri.encode(animalId)}"

@@ -8,7 +8,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import pro.progr.diamondapi.PurchaseInterface
+import pro.progr.diamondapi.AccumulateInterface
+import pro.progr.diamondapi.ExchangeInterface
 import pro.progr.diamondtimer.TimerScreen
 import pro.progr.diamondtimer.TimerViewModel
 import pro.progr.diamondtimer.TimerViewModelFactory
@@ -21,7 +22,8 @@ import pro.progr.todos.dagger2.DaggerViewModelFactory
 
 @kotlinx.coroutines.ExperimentalCoroutinesApi
 @Composable
-fun AppNavigation(diamondsCountRepository: PurchaseInterface,
+fun AppNavigation(exchangeInterface: ExchangeInterface,
+                  accumulateInterface: AccumulateInterface,
                   todosDaggerVmFactory: DaggerViewModelFactory,
                   startDestination: String = "todos"
 ) {
@@ -54,13 +56,13 @@ fun AppNavigation(diamondsCountRepository: PurchaseInterface,
         composable("sunduk") { backStackEntry ->
             SundukScreen(
                 { navController.popBackStack() },
-                diamondViewModel)
+                accumulateInterface)
         }
 
         //Навигация в модуле "Diamond Timer"
         composable("timer") { backStackEntry ->
             val vm: TimerViewModel = androidx.lifecycle.viewmodel.compose.viewModel(
-                factory = TimerViewModelFactory(diamondViewModel, minutes = 25, reward = 10)
+                factory = TimerViewModelFactory(accumulateInterface, minutes = 25, reward = 10)
             )
 
             TimerScreen(
@@ -71,28 +73,28 @@ fun AppNavigation(diamondsCountRepository: PurchaseInterface,
 
         //Навигация в модуле "Спаси сову"
         composable("owl_navigation") {
-            OwlNavigation (diamondDao = diamondsCountRepository,
+            OwlNavigation (diamondDao = exchangeInterface,
                 backToMain = { navController.popBackStack()},
                 component = app.owlGameComponent)
         }
 
         //Навигация в модуле "Спаси сову"
         composable("owl_navigation/pouch") {
-            OwlNavigation(startDestination = "pouch", diamondDao = diamondsCountRepository,
+            OwlNavigation(startDestination = "pouch", diamondDao = exchangeInterface,
                 backToMain = { navController.popBackStack() },
                 component = app.owlGameComponent)
         }
 
         //Навигация в модуле "Спаси сову"
         composable("owl_navigation/merchant") {
-            OwlNavigation(startDestination = "merchant", diamondDao = diamondsCountRepository,
+            OwlNavigation(startDestination = "merchant", diamondDao = exchangeInterface,
                 backToMain = { navController.popBackStack() },
                 component = app.owlGameComponent)
         }
 
         //Навигация в модуле "Спаси сову"
         composable("owl_navigation/inventory") {
-            OwlNavigation(startDestination = "inventory", diamondDao = diamondsCountRepository,
+            OwlNavigation(startDestination = "inventory", diamondDao = exchangeInterface,
                 backToMain = { navController.popBackStack() },
                 component = app.owlGameComponent)
         }
@@ -108,7 +110,7 @@ fun AppNavigation(diamondsCountRepository: PurchaseInterface,
         ) { backStackEntry ->
             val id = backStackEntry.arguments?.getString("id")
 
-            OwlNavigation(startDestination = "animal_searching/$id", diamondDao = diamondsCountRepository,
+            OwlNavigation(startDestination = "animal_searching/$id", diamondDao = exchangeInterface,
                 backToMain = { navController.navigate("todos") },
                 component = app.owlGameComponent)
 

@@ -77,7 +77,7 @@ class SaveAnOwlApplication : Application(), DefaultLifecycleObserver, HasTracerC
             .auth(auth)
             .personalCrypto(personalCrypto)
             .gameLocale(gameLocale)
-            .purchaseInterface(todosComponent.purchaseInterface())
+            .exchangeInterface(todosComponent.exchangeInterface())
             .build()
     }
 
