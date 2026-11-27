@@ -83,7 +83,7 @@ class MainActivity : ComponentActivity() {
                             } catch (e: IOException) {
                                 app.diagnostics.breadcrumb("todos_sync: network_error")
                                 Log.w("TodosSync", "Network error during sync", e)
-                            } catch (t: Throwable) {
+                            } catch (t: Exception) {
                                 app.diagnostics.breadcrumb("todos_sync: unexpected_error type=${t.javaClass.simpleName}")
                                 app.diagnostics.reportNonFatal(t, issueKey = "todos_sync_unexpected")
                                 Log.e("TodosSync", "Unexpected error during sync", t)

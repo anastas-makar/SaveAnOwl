@@ -21,6 +21,11 @@ class AuthorizedTodoSynWorker(
             return Result.success()
         }
 
-        return doTodoSyncWork(applicationContext, auth, app.personalCrypto)
+        return doTodoSyncWork(
+            applicationContext = applicationContext,
+            auth = auth,
+            personalCrypto = app.personalCrypto,
+            diagnostics = app.diagnostics
+        )
     }
 }

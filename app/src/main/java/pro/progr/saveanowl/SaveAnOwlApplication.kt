@@ -65,6 +65,7 @@ class SaveAnOwlApplication : Application(), DefaultLifecycleObserver, HasTracerC
             .application(this)
             .auth(auth)
             .personalCrypto(personalCrypto)
+            .diagnostics(diagnostics)
             .appModule(AppModule(this))
             .build()
     }
