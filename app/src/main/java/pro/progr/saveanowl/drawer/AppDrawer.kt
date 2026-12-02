@@ -14,7 +14,6 @@ import pro.progr.authvk.VkAuthViewModel
 import pro.progr.authvk.VkAuthViewModelFactory
 import pro.progr.diamondapi.GetDiamondsCountInterface
 import pro.progr.owlgame.presentation.viewmodel.WidgetViewModel
-import pro.progr.owlgame.presentation.viewmodel.dagger.DaggerWidgetViewModel
 import pro.progr.saveanowl.SaveAnOwlApplication
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -23,10 +22,10 @@ fun AppDrawer(
     drawerState: DrawerState,
     diamondViewModel: GetDiamondsCountInterface,
     navController: NavHostController,
+    widgetViewModel: WidgetViewModel,
     content: @Composable () -> Unit
 ) {
     val app = LocalContext.current.applicationContext as SaveAnOwlApplication
-
     val isAuthorized by app.auth.isAuthorized().collectAsState(false)
     val diamondsTotalState = diamondViewModel.getDiamondsCount()
         .collectAsState(initial = 0)
@@ -42,10 +41,10 @@ fun AppDrawer(
     )
     val authState by vm.ui.collectAsState()
 
-    val widgetViewModel = DaggerWidgetViewModel<WidgetViewModel>(app.owlGameComponent)
-
-    LaunchedEffect(widgetViewModel) {
-        widgetViewModel.updateMenuList()
+    LaunchedEffect(drawerState.currentValue, widgetViewModel) {
+        if (drawerState.currentValue == androidx.compose.material.DrawerValue.Open) {
+            widgetViewModel.updateMenuList()
+        }
     }
 
     ModalDrawer(

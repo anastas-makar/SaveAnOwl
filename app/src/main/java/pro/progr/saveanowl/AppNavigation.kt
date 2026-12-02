@@ -1,11 +1,18 @@
 package pro.progr.saveanowl
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import pro.progr.diamondapi.AccumulateInterface
@@ -19,6 +26,8 @@ import pro.progr.saveanowl.drawer.AppDrawer
 import pro.progr.todos.DiamondViewModel
 import pro.progr.todos.TodosNavigation
 import pro.progr.todos.dagger2.DaggerViewModelFactory
+import pro.progr.owlgame.presentation.viewmodel.WidgetViewModel
+import pro.progr.owlgame.presentation.viewmodel.dagger.DaggerWidgetViewModel
 
 @kotlinx.coroutines.ExperimentalCoroutinesApi
 @Composable
@@ -28,9 +37,27 @@ fun AppNavigation(exchangeInterface: ExchangeInterface,
                   startDestination: String = "todos"
 ) {
     val navController = rememberNavController()
+    val currentBackStackEntry by navController.currentBackStackEntryAsState()
     val diamondViewModel : DiamondViewModel = viewModel(factory = todosDaggerVmFactory)
 
     val app = LocalContext.current.applicationContext as SaveAnOwlApplication
+    val widgetViewModel: WidgetViewModel = DaggerWidgetViewModel(app.owlGameComponent)
+    val widgetState by widgetViewModel.uiState
+    val appLifecycle = ProcessLifecycleOwner.get().lifecycle
+
+    LaunchedEffect(widgetViewModel) { widgetViewModel.updateMenuList() }
+    LaunchedEffect(currentBackStackEntry?.destination?.route) {
+        if (currentBackStackEntry?.destination?.route == "todos") {
+            widgetViewModel.updateMenuList()
+        }
+    }
+    androidx.compose.runtime.DisposableEffect(appLifecycle, widgetViewModel) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_START) widgetViewModel.updateMenuList()
+        }
+        appLifecycle.addObserver(observer)
+        onDispose { appLifecycle.removeObserver(observer) }
+    }
 
     NavHost(navController = navController, startDestination = startDestination) {
         composable("todos") {
@@ -43,12 +70,14 @@ fun AppNavigation(exchangeInterface: ExchangeInterface,
                         drawerState,
                         diamondViewModel,
                         navController,
+                        widgetViewModel,
                         content
                     )
                 },
                 externalNavController = navController,
                 diamondViewModel = diamondViewModel,
-                component = app.todosComponent
+                component = app.todosComponent,
+                hasOwlNotification = widgetState.hasNotification
             )
         }
 
@@ -86,8 +115,12 @@ fun AppNavigation(exchangeInterface: ExchangeInterface,
         }
 
         //Навигация в модуле "Спаси сову"
-        composable("owl_navigation/merchant") {
-            OwlNavigation(startDestination = "merchant", diamondDao = exchangeInterface,
+        composable(
+            route = "owl_navigation/merchant/{templateId}",
+            arguments = listOf(navArgument("templateId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val templateId = backStackEntry.arguments?.getString("templateId") ?: return@composable
+            OwlNavigation(startDestination = "merchant/$templateId", diamondDao = exchangeInterface,
                 backToMain = { navController.popBackStack() },
                 component = app.owlGameComponent)
         }
