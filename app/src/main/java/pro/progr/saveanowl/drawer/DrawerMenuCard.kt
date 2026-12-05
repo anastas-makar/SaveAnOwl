@@ -27,7 +27,6 @@ fun DrawerMenuCard(
     onClick: () -> Unit
 ) {
     var imageFailed by remember(menuItem.imageUri) { mutableStateOf(false) }
-    if (menuItem.isRemoteImage && imageFailed) return
 
     Card(
         modifier = Modifier
@@ -37,18 +36,30 @@ fun DrawerMenuCard(
         Column(
             modifier = Modifier.padding(5.dp)
         ) {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(menuItem.imageUri)
-                    .diskCachePolicy(if (menuItem.isRemoteImage) CachePolicy.DISABLED else CachePolicy.ENABLED)
-                    .listener(onError = { _, _ -> if (menuItem.isRemoteImage) imageFailed = true })
-                    .build(),
-                contentDescription = menuItem.text,
-                contentScale = ContentScale.FillWidth,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(1f)
-            )
+            if (!menuItem.isRemoteImage || !imageFailed) {
+                AsyncImage(
+                    model = ImageRequest.Builder(LocalContext.current)
+                        .data(menuItem.imageUri)
+                        .diskCachePolicy(
+                            if (menuItem.isRemoteImage) {
+                                CachePolicy.DISABLED
+                            } else {
+                                CachePolicy.ENABLED
+                            }
+                        )
+                        .listener(
+                            onError = { _, _ ->
+                                if (menuItem.isRemoteImage) imageFailed = true
+                            }
+                        )
+                        .build(),
+                    contentDescription = menuItem.text,
+                    contentScale = ContentScale.FillWidth,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(1f)
+                )
+            }
 
             Text(
                 text = menuItem.text,
