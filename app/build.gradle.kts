@@ -25,7 +25,10 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-        buildConfigField("String", "API_BASE_URL", "\"${lp.getProperty("API_BASE_URL")}\"")
+        buildConfigField("String", "KEY_SERVICE_BASE_URL", "\"${lp.getProperty("KEY_SERVICE_BASE_URL", "")}\"")
+        buildConfigField("String", "AUTH_API_BASE_URL", "\"${lp.getProperty("AUTH_API_BASE_URL", "")}\"")
+        buildConfigField("String", "OWL_GAME_API_BASE_URL", "\"${lp.getProperty("OWL_GAME_API_BASE_URL", "")}\"")
+        buildConfigField("String", "TODOS_API_BASE_URL", "\"${lp.getProperty("TODOS_API_BASE_URL", "")}\"")
     }
     signingConfigs {
         create("release") {
@@ -149,13 +152,13 @@ dependencies {
 
     //мои библиотеки
     implementation("pro.progr:flow:2.0.0-alpha")
-    implementation("pro.progr:owlgame:0.0.5-alpha")
+    implementation("pro.progr:owlgame:0.0.6-alpha")
     implementation("pro.progr:fallingdiamonds:1.0.0-alpha")
     implementation("pro.progr:diamond-api:4.0.0-alpha")
     implementation("pro.progr:auth-api:0.0.3-alpha")
-    implementation("pro.progr:todos:0.0.5-alpha")
+    implementation("pro.progr:todos:0.0.6-alpha")
     implementation("pro.progr:diamondtimer:1.0.0-alpha")
-    implementation("pro.progr:auth-vk:1.1.2-alpha")
+    implementation("pro.progr:auth-vk:1.1.3-alpha")
     implementation("pro.progr:personal-crypto:0.0.1-alpha")
 }
 

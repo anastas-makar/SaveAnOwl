@@ -12,6 +12,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import pro.progr.authvk.Auth
 import pro.progr.authvk.AuthApiProvider
+import pro.progr.authvk.AuthVkConfig
+import pro.progr.owlgame.OwlGameConfig
+import pro.progr.todos.TodosConfig
 import pro.progr.diagnostics.Diagnostics
 import pro.progr.owlgame.dagger.DaggerOwlGameComponent
 import pro.progr.owlgame.dagger.OwlGameComponent
@@ -32,13 +35,24 @@ class SaveAnOwlApplication : Application(), DefaultLifecycleObserver, HasTracerC
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
+    // Endpoints belong to the host application, not to reusable library artifacts.
+    val authVkConfig by lazy(LazyThreadSafetyMode.NONE) {
+        AuthVkConfig(BuildConfig.KEY_SERVICE_BASE_URL, BuildConfig.AUTH_API_BASE_URL)
+    }
+    val owlGameConfig by lazy(LazyThreadSafetyMode.NONE) {
+        OwlGameConfig(BuildConfig.OWL_GAME_API_BASE_URL)
+    }
+    val todosConfig by lazy(LazyThreadSafetyMode.NONE) {
+        TodosConfig(BuildConfig.TODOS_API_BASE_URL)
+    }
+
     // One auth instance for the whole application.
     val diagnostics: Diagnostics = TracerDiagnostics
 
     val auth by lazy(LazyThreadSafetyMode.NONE) { Auth(this, diagnostics) }
 
     // One auth API client built with the same auth instance.
-    val authApi by lazy(LazyThreadSafetyMode.NONE) { AuthApiProvider.api(auth) }
+    val authApi by lazy(LazyThreadSafetyMode.NONE) { AuthApiProvider.api(auth, authVkConfig) }
 
     val appComponent: SaveAnOwlComponent by lazy {
         DaggerSaveAnOwlComponent.factory().create(applicationContext)
@@ -62,6 +76,7 @@ class SaveAnOwlApplication : Application(), DefaultLifecycleObserver, HasTracerC
 
     val todosComponent: TodosComponent by lazy {
         DaggerTodosComponent.builder()
+            .todosConfig(todosConfig)
             .application(this)
             .auth(auth)
             .personalCrypto(personalCrypto)
@@ -72,6 +87,7 @@ class SaveAnOwlApplication : Application(), DefaultLifecycleObserver, HasTracerC
 
     val owlGameComponent: OwlGameComponent by lazy {
         DaggerOwlGameComponent.builder()
+            .owlGameConfig(owlGameConfig)
             .application(this)
             .appModule(OwlGameModule(this, diagnostics))
             .auth(auth)

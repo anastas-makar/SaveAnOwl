@@ -24,6 +24,7 @@ class AuthorizedAnimalArrivalWorker(
         return doAnimalArrivalCheckWork(
             applicationContext = applicationContext,
             auth = auth,
+            config = app.owlGameConfig,
             diagnostics = app.diagnostics
         )
     }

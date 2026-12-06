@@ -25,6 +25,7 @@ class AuthorizedTodoSynWorker(
             applicationContext = applicationContext,
             auth = auth,
             personalCrypto = app.personalCrypto,
+            config = app.todosConfig,
             diagnostics = app.diagnostics
         )
     }

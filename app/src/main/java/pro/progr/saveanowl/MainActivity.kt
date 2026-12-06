@@ -99,6 +99,7 @@ class MainActivity : ComponentActivity() {
                                     auth = app.auth,
                                     personalCrypto = app.personalCrypto,
                                     gameLocale = app.gameLocale,
+                                    config = app.owlGameConfig,
                                     diagnostics = app.diagnostics
                                 )
                                 app.diagnostics.breadcrumb("game_sync: foreground_succeeded")

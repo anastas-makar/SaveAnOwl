@@ -24,12 +24,6 @@ dependencyResolutionManagement {
             url = uri("file:C:/Users/KNS/StudioProjects/DiamondTimer/app/build/repo")
         }
         maven {
-            url = uri("file:C:/Users/KNS/StudioProjects/OwlGame/app/build/repo")
-        }
-        maven {
-            url = uri("file:C:/Users/KNS/StudioProjects/Todos/app/build/repo")
-        }
-        maven {
             url = uri("https://maven.pkg.github.com/anastas-makar/DiamondApi")
             credentials {
                 username = System.getenv("GITHUB_USERNAME")
@@ -38,6 +32,20 @@ dependencyResolutionManagement {
         }
         maven {
             url = uri("https://maven.pkg.github.com/anastas-makar/AuthVk")
+            credentials {
+                username = System.getenv("GITHUB_USERNAME")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
+        maven {
+            url = uri("https://maven.pkg.github.com/anastas-makar/OwlGame")
+            credentials {
+                username = System.getenv("GITHUB_USERNAME")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
+        maven {
+            url = uri("https://maven.pkg.github.com/anastas-makar/Todos")
             credentials {
                 username = System.getenv("GITHUB_USERNAME")
                 password = System.getenv("GITHUB_TOKEN")

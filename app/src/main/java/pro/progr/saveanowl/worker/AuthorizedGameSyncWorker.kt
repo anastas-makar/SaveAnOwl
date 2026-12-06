@@ -26,6 +26,7 @@ class AuthorizedGameSyncWorker(
             auth = auth,
             personalCrypto = app.personalCrypto,
             gameLocale = app.gameLocale,
+            config = app.owlGameConfig,
             diagnostics = app.diagnostics
         )
     }
