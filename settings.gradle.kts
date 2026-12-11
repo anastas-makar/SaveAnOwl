@@ -8,6 +8,11 @@ pluginManagement {
     }
 }
 
+val githubPackageUsername = providers.gradleProperty("gpr.user").orNull
+    ?: System.getenv("GITHUB_USERNAME")
+val githubPackageToken = providers.gradleProperty("gpr.token").orNull
+    ?: System.getenv("GITHUB_TOKEN")
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -18,52 +23,97 @@ dependencyResolutionManagement {
             url = uri("file:C:/Users/KNS/StudioProjects/flow/flow/build/repo")
         }
         maven {
-            url = uri("file:C:/Users/KNS/StudioProjects/FallingDiamonds/app/build/repo")
+            url = uri("file:C:/Users/KNS/StudioProjects/DiamondTimer/app/build/repo")
         }
         maven {
-            url = uri("file:C:/Users/KNS/StudioProjects/DiamondTimer/app/build/repo")
+            url = uri("https://maven.pkg.github.com/anastas-makar/Flow")
+            credentials {
+                username = githubPackageUsername
+                password = githubPackageToken
+            }
+            content {
+                includeModule("pro.progr", "flow")
+            }
+        }
+        maven {
+            url = uri("https://maven.pkg.github.com/anastas-makar/AuthApi")
+            credentials {
+                username = githubPackageUsername
+                password = githubPackageToken
+            }
+            content {
+                includeModule("pro.progr", "auth-api")
+            }
         }
         maven {
             url = uri("https://maven.pkg.github.com/anastas-makar/DiamondApi")
             credentials {
-                username = System.getenv("GITHUB_USERNAME")
-                password = System.getenv("GITHUB_TOKEN")
+                username = githubPackageUsername
+                password = githubPackageToken
+            }
+            content {
+                includeModule("pro.progr", "diamond-api")
+            }
+        }
+        maven {
+            url = uri("https://maven.pkg.github.com/anastas-makar/FallingDiamonds")
+            credentials {
+                username = githubPackageUsername
+                password = githubPackageToken
+            }
+            content {
+                includeModule("pro.progr", "fallingdiamonds")
             }
         }
         maven {
             url = uri("https://maven.pkg.github.com/anastas-makar/AuthVk")
             credentials {
-                username = System.getenv("GITHUB_USERNAME")
-                password = System.getenv("GITHUB_TOKEN")
+                username = githubPackageUsername
+                password = githubPackageToken
+            }
+            content {
+                includeModule("pro.progr", "auth-vk")
             }
         }
         maven {
             url = uri("https://maven.pkg.github.com/anastas-makar/OwlGame")
             credentials {
-                username = System.getenv("GITHUB_USERNAME")
-                password = System.getenv("GITHUB_TOKEN")
+                username = githubPackageUsername
+                password = githubPackageToken
+            }
+            content {
+                includeModule("pro.progr", "owlgame")
             }
         }
         maven {
             url = uri("https://maven.pkg.github.com/anastas-makar/Todos")
             credentials {
-                username = System.getenv("GITHUB_USERNAME")
-                password = System.getenv("GITHUB_TOKEN")
+                username = githubPackageUsername
+                password = githubPackageToken
+            }
+            content {
+                includeModule("pro.progr", "todos")
             }
         }
         maven {
             url = uri("https://maven.pkg.github.com/anastas-makar/PersonalCrypto")
             credentials {
-                username = System.getenv("GITHUB_USERNAME")
-                password = System.getenv("GITHUB_TOKEN")
+                username = githubPackageUsername
+                password = githubPackageToken
+            }
+            content {
+                includeModule("pro.progr", "personal-crypto")
             }
         }
 
         maven {
             url = uri("https://maven.pkg.github.com/anastas-makar/Diagnostics")
             credentials {
-                username = System.getenv("GITHUB_USERNAME")
-                password = System.getenv("GITHUB_TOKEN")
+                username = githubPackageUsername
+                password = githubPackageToken
+            }
+            content {
+                includeModule("pro.progr", "diagnostics")
             }
         }
 

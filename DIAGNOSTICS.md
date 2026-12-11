@@ -25,7 +25,7 @@ response bodies, note contents, or game data to diagnostic events.
 ## Build and publish order
 
 `pro.progr:diagnostics:0.1.0-alpha` must already be available in GitHub Packages.
-Then build and publish AuthVk as `pro.progr:auth-vk:1.1.2-alpha`, OwlGame as
+Then build and publish AuthVk as `pro.progr:auth-vk:1.2.0-alpha`, OwlGame as
 `pro.progr:owlgame:0.0.3-alpha`, and Todos as `pro.progr:todos:0.0.3-alpha`.
 After the modules are published, sync and build SaveAnOwl, which resolves those
 versions.

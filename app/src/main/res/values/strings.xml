@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Save an Owl</string>
     <string name="auth_error">Error: %1$s</string>
+    <string name="retry_account_deletion">Retry account deletion</string>
+    <string name="logout">Log out</string>
     <string name="sign_in_to_play">Sign in with VK ID to play</string>
 </resources>

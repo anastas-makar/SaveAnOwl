@@ -153,12 +153,12 @@ dependencies {
     //мои библиотеки
     implementation("pro.progr:flow:2.0.0-alpha")
     implementation("pro.progr:owlgame:0.0.7-alpha")
-    implementation("pro.progr:fallingdiamonds:1.0.0-alpha")
+    implementation("pro.progr:fallingdiamonds:1.0.1-alpha")
     implementation("pro.progr:diamond-api:4.0.0-alpha")
     implementation("pro.progr:auth-api:0.0.3-alpha")
     implementation("pro.progr:todos:0.0.6-alpha")
     implementation("pro.progr:diamondtimer:1.0.0-alpha")
-    implementation("pro.progr:auth-vk:1.1.3-alpha")
+    implementation("pro.progr:auth-vk:1.2.1-alpha")
     implementation("pro.progr:personal-crypto:0.0.1-alpha")
 }
 

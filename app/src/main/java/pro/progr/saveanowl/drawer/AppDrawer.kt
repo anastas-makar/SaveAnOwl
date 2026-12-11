@@ -54,6 +54,7 @@ fun AppDrawer(
                 authState = authState,
                 onLogin = vm::signIn,
                 onLogout = vm::logout,
+                onDeleteAccount = vm::deleteAccount,
                 isAuthorized = isAuthorized,
                 diamondsTotalState = diamondsTotalState,
                 navController = navController,

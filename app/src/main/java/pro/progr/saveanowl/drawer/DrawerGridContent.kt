@@ -2,7 +2,9 @@ package pro.progr.saveanowl.drawer
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,6 +15,7 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material.Card
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Text
+import androidx.compose.material.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
@@ -35,6 +38,7 @@ fun DrawerGridContent(
     authState: AuthUiState,
     onLogin: () -> Unit,
     onLogout: () -> Unit,
+    onDeleteAccount: () -> Unit,
     isAuthorized: Boolean,
     diamondsTotalState: State<Int>,
     navController: NavHostController,
@@ -70,15 +74,30 @@ fun DrawerGridContent(
                 is AuthUiState.LoggedIn -> {
                     VkWelcomeRow(
                         name = s.name,
-                        onLogout = onLogout
+                        onLogout = onLogout,
+                        onDeleteAccount = onDeleteAccount
                     )
                 }
 
                 is AuthUiState.Error -> {
-                    Text(
-                        text = stringResource(R.string.auth_error, s.message),
-                        modifier = Modifier.padding(16.dp)
-                    )
+                    Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                        Text(text = stringResource(R.string.auth_error, s.message))
+                        if (isAuthorized) {
+                            Row {
+                                TextButton(onClick = onDeleteAccount) {
+                                    Text(stringResource(R.string.retry_account_deletion))
+                                }
+                                TextButton(onClick = onLogout) {
+                                    Text(stringResource(R.string.logout))
+                                }
+                            }
+                        } else {
+                            VkLoginButton(
+                                onClick = onLogin,
+                                modifier = Modifier.padding(top = 8.dp)
+                            )
+                        }
+                    }
                 }
             }
         }

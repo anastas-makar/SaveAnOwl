@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Спаси сову</string>
     <string name="auth_error">Ошибка: %1$s</string>
+    <string name="retry_account_deletion">Повторить удаление аккаунта</string>
+    <string name="logout">Выйти</string>
     <string name="sign_in_to_play">Войдите через VK ID, чтобы играть</string>
 </resources>
