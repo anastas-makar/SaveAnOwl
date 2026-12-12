@@ -10,11 +10,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import pro.progr.authvk.DeviceIdProvider
 import pro.progr.authvk.Auth
 import pro.progr.authvk.AuthApiProvider
 import pro.progr.authvk.AuthVkConfig
 import pro.progr.owlgame.OwlGameConfig
+import pro.progr.owlgame.data.db.OwlGameLocalAccountData
 import pro.progr.todos.TodosConfig
+import pro.progr.todos.TodosLocalAccountData
 import pro.progr.diagnostics.Diagnostics
 import pro.progr.owlgame.dagger.DaggerOwlGameComponent
 import pro.progr.owlgame.dagger.OwlGameComponent
@@ -37,7 +41,11 @@ class SaveAnOwlApplication : Application(), DefaultLifecycleObserver, HasTracerC
 
     // Endpoints belong to the host application, not to reusable library artifacts.
     val authVkConfig by lazy(LazyThreadSafetyMode.NONE) {
-        AuthVkConfig(BuildConfig.KEY_SERVICE_BASE_URL, BuildConfig.AUTH_API_BASE_URL)
+        AuthVkConfig(
+            keyServiceBaseUrl = BuildConfig.KEY_SERVICE_BASE_URL,
+            authApiBaseUrl = BuildConfig.AUTH_API_BASE_URL,
+            onAccountDeleted = { clearLocalAccountData() }
+        )
     }
     val owlGameConfig by lazy(LazyThreadSafetyMode.NONE) {
         OwlGameConfig(BuildConfig.OWL_GAME_API_BASE_URL)
@@ -106,6 +114,24 @@ class SaveAnOwlApplication : Application(), DefaultLifecycleObserver, HasTracerC
         // Do not enqueue authorized game work here unconditionally.
         // MainActivity starts/cancels the periodic animal check from auth state.
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
+    }
+
+    private suspend fun clearLocalAccountData() = withContext(Dispatchers.IO) {
+        val failures = mutableListOf<Throwable>()
+        runCatching { TodosLocalAccountData.clear(applicationContext) }
+            .onFailure(failures::add)
+        runCatching { OwlGameLocalAccountData.clear(applicationContext) }
+            .onFailure(failures::add)
+        runCatching { DeviceIdProvider.reset(applicationContext) }
+            .onFailure(failures::add)
+
+        if (failures.isNotEmpty()) {
+            throw IllegalStateException(
+                "Could not clear all local account data",
+                failures.first()
+            )
+        }
+        diagnostics.breadcrumb("account: local_todos_game_data_cleared")
     }
 
     // The whole application process left the foreground.

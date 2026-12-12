@@ -36,7 +36,8 @@ fun AppDrawer(
             personalCrypto = app.personalCrypto,
             api = app.authApi,
             context = app,
-            diagnostics = app.diagnostics
+            diagnostics = app.diagnostics,
+            onAccountDeleted = app.authVkConfig.onAccountDeleted
         )
     )
     val authState by vm.ui.collectAsState()
