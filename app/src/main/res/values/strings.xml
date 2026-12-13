@@ -4,4 +4,6 @@
     <string name="retry_account_deletion">Retry account deletion</string>
     <string name="logout">Log out</string>
     <string name="sign_in_to_play">Sign in with VK ID to play</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="app_version_and_build">Version %1$s (build %2$d)</string>
 </resources>

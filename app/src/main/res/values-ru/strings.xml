@@ -4,4 +4,6 @@
     <string name="retry_account_deletion">Повторить удаление аккаунта</string>
     <string name="logout">Выйти</string>
     <string name="sign_in_to_play">Войдите через VK ID, чтобы играть</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="app_version_and_build">Версия %1$s (сборка %2$d)</string>
 </resources>

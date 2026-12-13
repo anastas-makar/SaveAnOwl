@@ -19,6 +19,8 @@ import androidx.compose.material.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
@@ -30,6 +32,7 @@ import pro.progr.diamondtimer.TimerDrawerWidget
 import pro.progr.fallingdiamonds.composable.SundukDrawerWidget
 import pro.progr.owlgame.presentation.viewmodel.WidgetViewModel
 import pro.progr.saveanowl.R
+import pro.progr.saveanowl.BuildConfig
 import androidx.compose.foundation.layout.safeDrawingPadding
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -44,6 +47,7 @@ fun DrawerGridContent(
     navController: NavHostController,
     viewModel: WidgetViewModel
 ) {
+    val uriHandler = LocalUriHandler.current
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
@@ -156,6 +160,34 @@ fun DrawerGridContent(
                         }
                     )
                 }
+            }
+        }
+
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TextButton(
+                    onClick = {
+                        uriHandler.openUri("https://progr.pro/privacy/save-an-owl/")
+                    },
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                ) {
+                    Text(stringResource(R.string.privacy_policy))
+                }
+                Text(
+                    text = stringResource(
+                        R.string.app_version_and_build,
+                        BuildConfig.VERSION_NAME,
+                        BuildConfig.VERSION_CODE
+                    ),
+                    modifier = Modifier.padding(end = 8.dp),
+                    style = androidx.compose.material.MaterialTheme.typography.caption
+                )
             }
         }
     }
