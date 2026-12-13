@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import pro.progr.authvk.AuthUiState
@@ -172,6 +173,7 @@ fun DrawerGridContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TextButton(
+                    modifier = Modifier.weight(1f),
                     onClick = {
                         uriHandler.openUri("https://progr.pro/privacy/save-an-owl/")
                     },
@@ -185,7 +187,10 @@ fun DrawerGridContent(
                         BuildConfig.VERSION_NAME,
                         BuildConfig.VERSION_CODE
                     ),
-                    modifier = Modifier.padding(end = 8.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp),
+                    textAlign = TextAlign.End,
                     style = androidx.compose.material.MaterialTheme.typography.caption
                 )
             }
