@@ -19,8 +19,8 @@ android {
         applicationId = "pro.progr.saveanowl"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "2.2"
+        versionCode = 9
+        versionName = "2.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
@@ -140,7 +140,7 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp")
     implementation("com.squareup.okhttp3:logging-interceptor")
 
-    implementation("com.vk.id:vkid:2.5.1")
+    implementation("com.vk.id:vkid:2.7.3")
 
     implementation("ru.ok.tracer:tracer-crash-report:1.6.0")
     implementation("pro.progr:diagnostics:0.1.0-alpha")
@@ -151,14 +151,14 @@ dependencies {
     // ksp("com.google.dagger:dagger-android-processor:2.48")
 
     //мои библиотеки
-    implementation("pro.progr:flow:2.0.0-alpha")
+    implementation("pro.progr:flow:2.0.1-alpha")
     implementation("pro.progr:owlgame:0.1.0-alpha")
-    implementation("pro.progr:fallingdiamonds:1.0.5-alpha")
+    implementation("pro.progr:fallingdiamonds:1.0.6-alpha")
     implementation("pro.progr:diamond-api:4.0.0-alpha")
     implementation("pro.progr:auth-api:0.0.3-alpha")
-    implementation("pro.progr:todos:0.1.0-alpha")
+    implementation("pro.progr:todos:0.1.2-alpha")
     implementation("pro.progr:diamondtimer:1.0.0-alpha")
-    implementation("pro.progr:auth-vk:1.3.0-alpha")
+    implementation("pro.progr:auth-vk:1.3.1-alpha")
     implementation("pro.progr:personal-crypto:0.0.1-alpha")
 }
 

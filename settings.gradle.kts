@@ -128,6 +128,7 @@ dependencyResolutionManagement {
             url =
                 uri("https://artifactory-external.vkpartner.ru/artifactory/vk-id-captcha/android/")
         }
+        maven(url = "https://nexus-external.vkteam.ru/repository/maven/")
     }
 }
 
