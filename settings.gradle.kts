@@ -118,6 +118,17 @@ dependencyResolutionManagement {
         }
 
         maven {
+            url = uri("https://maven.pkg.github.com/anastas-makar/AuthKit")
+            credentials {
+                username = githubPackageUsername
+                password = githubPackageToken
+            }
+            content {
+                includeModule("pro.progr", "auth-kit")
+            }
+        }
+
+        maven {
             url =
                 uri("https://artifactory-external.vkpartner.ru/artifactory/vkid-sdk-android/")
         }

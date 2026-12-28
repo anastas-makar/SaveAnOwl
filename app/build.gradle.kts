@@ -158,7 +158,8 @@ dependencies {
     implementation("pro.progr:auth-api:0.0.3-alpha")
     implementation("pro.progr:todos:0.1.2-alpha")
     implementation("pro.progr:diamondtimer:1.0.0-alpha")
-    implementation("pro.progr:auth-vk:1.3.1-alpha")
+    implementation("pro.progr:auth-vk:1.4.0-alpha")
+    implementation("pro.progr:auth-kit:0.1.0-alpha")
     implementation("pro.progr:personal-crypto:0.0.1-alpha")
 }
 
