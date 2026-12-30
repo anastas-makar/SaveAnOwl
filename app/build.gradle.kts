@@ -19,8 +19,8 @@ android {
         applicationId = "pro.progr.saveanowl"
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
-        versionName = "2.3"
+        versionCode = 10
+        versionName = "2.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
@@ -152,7 +152,7 @@ dependencies {
 
     //мои библиотеки
     implementation("pro.progr:flow:2.0.1-alpha")
-    implementation("pro.progr:owlgame:0.1.0-alpha")
+    implementation("pro.progr:owlgame:0.1.1-alpha")
     implementation("pro.progr:fallingdiamonds:1.0.6-alpha")
     implementation("pro.progr:diamond-api:4.0.0-alpha")
     implementation("pro.progr:auth-api:0.0.3-alpha")
