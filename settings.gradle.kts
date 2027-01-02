@@ -140,6 +140,14 @@ dependencyResolutionManagement {
                 uri("https://artifactory-external.vkpartner.ru/artifactory/vk-id-captcha/android/")
         }
         maven(url = "https://nexus-external.vkteam.ru/repository/maven/")
+        maven {
+            url = uri("https://maven.pkg.github.com/anastas-makar/AuthGoogle")
+            content { includeModule("pro.progr", "auth-google") }
+            credentials {
+                username = providers.gradleProperty("gpr.user").orElse(System.getenv("GITHUB_USERNAME") ?: "").get()
+                password = providers.gradleProperty("gpr.token").orElse(System.getenv("GITHUB_TOKEN") ?: "").get()
+            }
+        }
     }
 }
 

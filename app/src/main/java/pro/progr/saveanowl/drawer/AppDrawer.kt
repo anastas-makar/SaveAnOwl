@@ -25,7 +25,8 @@ fun AppDrawer(
     widgetViewModel: WidgetViewModel,
     content: @Composable () -> Unit
 ) {
-    val app = LocalContext.current.applicationContext as SaveAnOwlApplication
+    val context = LocalContext.current
+    val app = context.applicationContext as SaveAnOwlApplication
     val isAuthorized by app.auth.isAuthorized().collectAsState(false)
     val diamondsTotalState = diamondViewModel.getDiamondsCount()
         .collectAsState(initial = 0)
@@ -40,7 +41,14 @@ fun AppDrawer(
             onAccountDeleted = app.authVkConfig.onAccountDeleted
         )
     )
-    val authState by vm.ui.collectAsState()
+    val vkState by vm.ui.collectAsState()
+    val googleState by app.googleAuth.ui.collectAsState()
+    val googleSession = isAuthorized && app.googleAuth.isGoogleSession()
+    val authState = when {
+        googleState.busy -> pro.progr.authvk.AuthUiState.Loading
+        googleSession -> pro.progr.authvk.AuthUiState.LoggedIn(app.auth.getName())
+        else -> vkState
+    }
 
     LaunchedEffect(drawerState.currentValue, widgetViewModel) {
         if (drawerState.currentValue == androidx.compose.material.DrawerValue.Open) {
@@ -53,9 +61,11 @@ fun AppDrawer(
         drawerContent = {
             DrawerGridContent(
                 authState = authState,
-                onLogin = vm::signIn,
-                onLogout = vm::logout,
-                onDeleteAccount = vm::deleteAccount,
+                onLogin = { app.googleAuth.forgetProvider(); app.googleAuth.clearError(); vm.signIn() },
+                onGoogleLogin = { app.googleAuth.signIn(context) },
+                googleError = googleState.error,
+                onLogout = { if (googleSession) app.googleAuth.logout() else vm.logout() },
+                onDeleteAccount = { if (googleSession) app.googleAuth.deleteAccount(context) else vm.deleteAccount() },
                 isAuthorized = isAuthorized,
                 diamondsTotalState = diamondsTotalState,
                 navController = navController,

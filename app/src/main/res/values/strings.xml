@@ -3,7 +3,12 @@
     <string name="auth_error">Error: %1$s</string>
     <string name="retry_account_deletion">Retry account deletion</string>
     <string name="logout">Log out</string>
-    <string name="sign_in_to_play">Sign in with VK ID to play</string>
+    <string name="sign_in_to_play">Sign in to play</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="app_version_and_build">Version %1$s (build %2$d)</string>
+    <string name="google_login">Sign in with Google</string>
+    <string name="google_device_conflict">This device is linked to another account.</string>
+    <string name="google_account_mismatch">Select the Google account used to sign in.</string>
+    <string name="google_not_configured">Google sign-in is not configured.</string>
+    <string name="google_auth_failed">Google sign-in failed. Please try again.</string>
 </resources>

@@ -25,6 +25,7 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${lp.getProperty("GOOGLE_WEB_CLIENT_ID", "")}\"")
         buildConfigField("String", "KEY_SERVICE_BASE_URL", "\"${lp.getProperty("KEY_SERVICE_BASE_URL", "")}\"")
         buildConfigField("String", "AUTH_API_BASE_URL", "\"${lp.getProperty("AUTH_API_BASE_URL", "")}\"")
         buildConfigField("String", "OWL_GAME_API_BASE_URL", "\"${lp.getProperty("OWL_GAME_API_BASE_URL", "")}\"")
@@ -159,6 +160,7 @@ dependencies {
     implementation("pro.progr:todos:0.1.3-alpha")
     implementation("pro.progr:diamondtimer:1.0.0-alpha")
     implementation("pro.progr:auth-vk:1.4.1-alpha")
+    implementation("pro.progr:auth-google:0.1.0-alpha")
     implementation("pro.progr:auth-kit:0.1.1-alpha")
     implementation("pro.progr:personal-crypto:0.0.1-alpha")
 }

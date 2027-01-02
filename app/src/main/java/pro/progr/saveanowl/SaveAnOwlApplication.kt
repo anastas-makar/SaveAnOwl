@@ -54,6 +54,16 @@ class SaveAnOwlApplication : Application(), DefaultLifecycleObserver, HasTracerC
         TodosConfig(BuildConfig.TODOS_API_BASE_URL)
     }
 
+    val googleAuth by lazy {
+        pro.progr.authgoogle.GoogleAuthController(
+            context = this, auth = auth, personalCrypto = personalCrypto,
+            config = pro.progr.authgoogle.GoogleAuthConfig(
+                BuildConfig.KEY_SERVICE_BASE_URL, BuildConfig.AUTH_API_BASE_URL, BuildConfig.GOOGLE_WEB_CLIENT_ID
+            ),
+            diagnostics = diagnostics, onAccountDeleted = { clearLocalAccountData() }
+        )
+    }
+
     // One auth instance for the whole application.
     val diagnostics: Diagnostics = TracerDiagnostics
 

@@ -41,6 +41,8 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 fun DrawerGridContent(
     authState: AuthUiState,
     onLogin: () -> Unit,
+    onGoogleLogin: () -> Unit,
+    googleError: pro.progr.authgoogle.GoogleAuthError?,
     onLogout: () -> Unit,
     onDeleteAccount: () -> Unit,
     isAuthorized: Boolean,
@@ -64,10 +66,12 @@ fun DrawerGridContent(
         ) {
             when (val s = authState) {
                 is AuthUiState.LoggedOut -> {
-                    VkLoginButton(
-                        onClick = onLogin,
-                        modifier = Modifier.padding(8.dp)
-                    )
+                    Column {
+                        VkLoginButton(onClick = onLogin, modifier = Modifier.padding(8.dp))
+                        pro.progr.authgoogle.GoogleLoginButton(
+                            onClick = onGoogleLogin, modifier = Modifier.padding(horizontal = 8.dp)
+                        )
+                    }
                 }
 
                 is AuthUiState.Loading -> {
@@ -97,13 +101,25 @@ fun DrawerGridContent(
                                 }
                             }
                         } else {
-                            VkLoginButton(
-                                onClick = onLogin,
-                                modifier = Modifier.padding(top = 8.dp)
-                            )
+                            VkLoginButton(onClick = onLogin, modifier = Modifier.padding(top = 8.dp))
+                            pro.progr.authgoogle.GoogleLoginButton(onClick = onGoogleLogin)
                         }
                     }
                 }
+            }
+        }
+
+        if (googleError != null && googleError != pro.progr.authgoogle.GoogleAuthError.CANCELLED) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Text(
+                    text = stringResource(when (googleError) {
+                        pro.progr.authgoogle.GoogleAuthError.DEVICE_CONFLICT -> R.string.google_device_conflict
+                        pro.progr.authgoogle.GoogleAuthError.ACCOUNT_MISMATCH -> R.string.google_account_mismatch
+                        pro.progr.authgoogle.GoogleAuthError.CONFIGURATION -> R.string.google_not_configured
+                        else -> R.string.google_auth_failed
+                    }),
+                    modifier = Modifier.padding(8.dp)
+                )
             }
         }
 

@@ -3,7 +3,12 @@
     <string name="auth_error">Ошибка: %1$s</string>
     <string name="retry_account_deletion">Повторить удаление аккаунта</string>
     <string name="logout">Выйти</string>
-    <string name="sign_in_to_play">Войдите через VK ID, чтобы играть</string>
+    <string name="sign_in_to_play">Войдите в приложение, чтобы играть</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="app_version_and_build">Версия %1$s (сборка %2$d)</string>
+    <string name="google_login">Войти через Google</string>
+    <string name="google_device_conflict">Устройство привязано к другому аккаунту.</string>
+    <string name="google_account_mismatch">Выберите Google-аккаунт, через который вошли.</string>
+    <string name="google_not_configured">Вход Google не настроен.</string>
+    <string name="google_auth_failed">Не удалось выполнить вход через Google. Попробуйте ещё раз.</string>
 </resources>
