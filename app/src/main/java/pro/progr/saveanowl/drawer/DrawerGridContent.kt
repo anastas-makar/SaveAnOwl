@@ -64,45 +64,44 @@ fun DrawerGridContent(
         item(
             span = { GridItemSpan(maxLineSpan) }
         ) {
-            when (val s = authState) {
-                is AuthUiState.LoggedOut -> {
-                    Column {
-                        VkLoginButton(onClick = onLogin, modifier = Modifier.padding(8.dp))
-                        pro.progr.authgoogle.GoogleLoginButton(
-                            onClick = onGoogleLogin, modifier = Modifier.padding(horizontal = 8.dp)
+            Column(modifier = Modifier.fillMaxWidth()) {
+                if (!isAuthorized) {
+                    NotAuthorizedScreen(stringResource(R.string.sign_in_to_play))
+                }
+                when (val s = authState) {
+                    is AuthUiState.LoggedOut -> {
+                        DrawerLoginButtons(onLogin = onLogin, onGoogleLogin = onGoogleLogin)
+                    }
+
+                    is AuthUiState.Loading -> {
+                        CircularProgressIndicator(
+                            modifier = Modifier.padding(16.dp)
                         )
                     }
-                }
 
-                is AuthUiState.Loading -> {
-                    CircularProgressIndicator(
-                        modifier = Modifier.padding(16.dp)
-                    )
-                }
+                    is AuthUiState.LoggedIn -> {
+                        VkWelcomeRow(
+                            name = s.name,
+                            onLogout = onLogout,
+                            onDeleteAccount = onDeleteAccount
+                        )
+                    }
 
-                is AuthUiState.LoggedIn -> {
-                    VkWelcomeRow(
-                        name = s.name,
-                        onLogout = onLogout,
-                        onDeleteAccount = onDeleteAccount
-                    )
-                }
-
-                is AuthUiState.Error -> {
-                    Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
-                        Text(text = stringResource(R.string.auth_error, s.message))
-                        if (isAuthorized) {
-                            Row {
-                                TextButton(onClick = onDeleteAccount) {
-                                    Text(stringResource(R.string.retry_account_deletion))
+                    is AuthUiState.Error -> {
+                        Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                            Text(text = stringResource(R.string.auth_error, s.message))
+                            if (isAuthorized) {
+                                Row {
+                                    TextButton(onClick = onDeleteAccount) {
+                                        Text(stringResource(R.string.retry_account_deletion))
+                                    }
+                                    TextButton(onClick = onLogout) {
+                                        Text(stringResource(R.string.logout))
+                                    }
                                 }
-                                TextButton(onClick = onLogout) {
-                                    Text(stringResource(R.string.logout))
-                                }
+                            } else {
+                                DrawerLoginButtons(onLogin = onLogin, onGoogleLogin = onGoogleLogin)
                             }
-                        } else {
-                            VkLoginButton(onClick = onLogin, modifier = Modifier.padding(top = 8.dp))
-                            pro.progr.authgoogle.GoogleLoginButton(onClick = onGoogleLogin)
                         }
                     }
                 }
@@ -150,13 +149,7 @@ fun DrawerGridContent(
         }
 
         when {
-            !isAuthorized -> {
-                item(
-                    span = { GridItemSpan(maxLineSpan) }
-                ) {
-                    NotAuthorizedScreen(stringResource(R.string.sign_in_to_play))
-                }
-            }
+            !isAuthorized -> Unit
 
             viewModel.isLoading.value -> {
                 item(
@@ -211,5 +204,20 @@ fun DrawerGridContent(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun DrawerLoginButtons(onLogin: () -> Unit, onGoogleLogin: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        VkLoginButton(onClick = onLogin, modifier = Modifier.weight(1f))
+        pro.progr.authgoogle.GoogleLoginButton(
+            onClick = onGoogleLogin,
+            modifier = Modifier.weight(1f)
+        )
     }
 }
